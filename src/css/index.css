@@ -1,0 +1,340 @@
+/* =========================
+   HEADER
+========================= */
+.header {
+    background-color: var(--bg-primary);
+    background-image: linear-gradient(to bottom, #000000d8 0%, #000000ad 60%, transparent 70%), url(../../images/hero-mobile.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* ==========================================================
+   header__contenido
+========================================================== */
+.header__contenido {
+    padding: 120px 0 250px 0;
+}
+
+.header__heading,
+.header__text {
+    text-align: center;
+}
+
+.header__heading {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    line-height: 1;
+}
+
+.header__heading span {
+    color: var(--accent);
+}
+
+.header__text {
+    font-family: var(--font-body);
+}
+
+.icono-flecha {
+    width: 20px;
+    filter: brightness(0) saturate(100%)
+}
+
+.header__boton,
+.lanzamientos__boton,
+.especiales__boton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    margin: 0 auto;
+    padding: 10px 20px;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    border-radius: 50px;
+    cursor: pointer;
+    background-color: var(--text-primary);
+    transition: background-color .2s ease-in-out
+}
+
+.header__boton:hover,
+.lanzamientos__boton:hover,
+.especiales__boton:hover {
+    background-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.header__boton:hover .icono-flecha,
+.lanzamientos__boton:hover .icono-flecha,
+.especiales__boton:hover .icono-flecha {
+    filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(142deg) brightness(109%) contrast(101%);
+}
+
+@media (min-width: 540px) {
+    .header {
+        background-position: -10%;
+    }
+}
+
+@media (min-width: 680px) {
+    .header__contenido {
+        padding: 200px 0 80px 0;
+    }
+    .header {
+        background-image: linear-gradient(to right, #000 0%, #000000cb 50%, transparent 100%), url(../../images/hero-desktop.webp);
+        background-position: 0%;
+    }
+
+    .header__heading {
+        font-size: 70px;
+    }
+
+    .header__heading,
+    .header__text {
+        max-width: 50%;
+        text-align: left;
+    }
+
+    .header__boton {
+        margin: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .header__contenido {
+        padding: 280px 0 200px 0;
+    }
+
+    .header__heading {
+        font-size: 60px;
+    }
+}
+
+/*==============================
+    Seccion principal
+==============================*/
+.discos {
+    margin-top: 50px;
+    position: relative;
+}
+
+.discos__heading {
+    text-align: center;
+}
+
+.discos__enlace--flecha {
+    width: 20px;
+}
+
+.discos__enlace {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    justify-content: center;
+    font-weight: 900;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+.viniles {
+    padding: 40px 0 55px 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 10px;
+}
+
+.vinil:nth-child(n + 5) {
+    display: none;
+}
+
+.vinil__imagen {
+    width: 100%;
+    height: 100px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    transition: transform .2s ease;
+}
+
+.vinil__imagen:hover {
+    transform: scale(1.04);
+    cursor: pointer;
+}
+
+
+.vinil__artista {
+    margin: 10px 0 0 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.vinil__titulo {
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+.vinil__precio {
+    margin: 15px 0 0;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+@media (min-width: 680px) {
+    .discos__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .discos__enlace {
+        position: unset;
+        transform: translateX(0%);
+    }
+
+    .discos__enlace--titulo {
+        margin: 0;
+    }
+
+    .viniles {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .vinil:nth-child(n + 4) {
+        display: block;
+    }
+}
+
+@media (min-width: 1024px) {
+    .viniles {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 15px;
+        padding: 0;
+        margin-top: 20px;
+    }
+}
+
+
+.cuadros {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.cuadros__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.lanzamientos,
+.especiales {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 20px;
+    border-radius: 15px;
+    border: 2px solid var(--text-secondary);
+}
+
+.lanzamientos::before {
+    background-image: url('../../images/nuevos mobile.webp');
+}
+
+.especiales::before {
+    background-image: url('../../images/especiales mobile.webp');
+}
+
+.lanzamientos::before,
+.especiales::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center bottom;
+    transition: transform .5s ease;
+    z-index: -2;
+}
+
+.lanzamientos::after,
+.especiales::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #00000041 0%, #000000cc 30%, #000000cc 70%, #00000041 100%);
+    z-index: -1;
+}
+
+.lanzamientos:hover::before,
+.especiales:hover::before {
+    transform: scale(1.1);
+}
+
+.lanzamientos__info,
+.especiales__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+@media (min-width: 680px) {
+    .lanzamientos,
+    .especiales {
+        padding-block: 50px;
+    }
+
+    .lanzamientos::before {
+        background-image: url('../../images/nuevos lanzamientos.webp');
+    }
+
+    .especiales::before {
+        background-image: url('../../images/ediciones especiales.webp');
+    }
+
+    .lanzamientos__info,
+    .especiales__info {
+        align-items: start;
+    }
+
+    .lanzamientos__heading,
+    .especiales__heading {
+        font-size: 30px;
+
+        span {
+            color: var(--accent);
+        }
+    }
+
+    .lanzamientos__boton,
+    .especiales__boton {
+        margin: 0;
+    }
+
+    .lanzamientos::after,
+    .especiales::after {
+        background: linear-gradient(to right, #000000cc 0%, #000000cc 40%, transparent 100%);
+    }
+}
+
+@media (min-width: 1024px) {
+    .cuadros__contenido {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lanzamientos,
+    .especiales {
+        padding-block: 30px;
+    }
+
+    .lanzamientos::after,
+    .especiales::after {
+        background: linear-gradient(to right, #000000cc 0%, #000000cc 50%, transparent 100%);
+    }
+}

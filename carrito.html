@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/icon.webp" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&family=Rock+Salt&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/carrito.css">
+    <title>Vinyl House</title>
+</head>
+<body>
+    <nav class="navegacion">
+        <div class="navegacion__contenido contenedor">
+            <!-- Botón menú móvil -->
+            <button class="navegacion__menu" aria-label="Abrir menú" aria-expanded="false">
+                <img src="images/menu.webp" alt="icono-menu" class="icon-menu">
+            </button>
+
+            <!-- Logo -->
+            <a href="index.html">
+                <img
+                    src="images/logo.webp"
+                    alt="Logo Vinyl House"
+                    class="navegacion__logo"
+                >
+            </a>
+
+            <!-- Navegación -->
+            <ul class="navegacion__opciones">
+                <li>
+                    <a class="navegacion__opcion active" href="index.html">
+                        <img src="images/home.webp" alt="icono-home"class="navegacion__opcion-icono">
+
+                        <span>Inicio</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="navegacion__opcion" href="discos.html">
+                        <img src="images/vinyl.webp" alt="" class="navegacion__opcion-icono">
+
+                        <span>Discos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="navegacion__opcion" href="populares.html">
+                        <img src="images/tag.webp" alt="" class="navegacion__opcion-icono">
+
+                        <span>Populares</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="navegacion__opcion" href="nosotros.html">
+                        <img src="images/users.webp" alt="" class="navegacion__opcion-icono">
+
+                        <span>Nosotros</span>
+                    </a>
+                </li>
+
+                <!-- Separador -->
+                <li
+                    class="navegacion__separador"
+                    aria-hidden="true"
+                ></li>
+
+                <!-- Perfil
+                <li class="navegacion__perfil">
+                    <a class="navegacion__opcion" href="#">
+                        <img src="images/user.webp" alt="" class="navegacion__opcion-icono">
+
+                        <span>Mi perfil</span>
+                    </a>
+                </li> -->
+            </ul>
+
+            <!-- Opciones usuario -->
+            <div class="navegacion__usuario">
+                <button class="navegacion__icono navegacion__buscar" aria-label="Buscar">
+                    <img class="icono-opcion" src="images/search-interface-symbol.webp" alt="">
+                </button>
+
+                <!-- <button class="navegacion__icono navegacion__user" aria-label="Mi cuenta">
+                    <img class="icono-opcion" src="images/user.webp" alt="">
+                </button> -->
+            </div>
+        </div>
+
+        <div class="buscador">
+            <div class="buscador__contenido contenedor">
+                <form class="buscador__formulario">
+
+                    <input
+                        type="search"
+                        class="buscador__input"
+                        placeholder="Buscar disco o artista..."
+                        aria-label="Buscar disco o artista"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        class="buscador__cerrar"
+                        aria-label="Cerrar buscador"
+                    >
+                        ×
+                    </button>
+
+                </form>
+
+                <div class="buscador__sugerencias"></div>
+
+                <p class="buscador__mensaje"></p>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pagina-carrito">
+        <div class="pagina-carrito__contenido contenedor">
+            <div class="pagina-carrito__encabezado">
+                <p class="pagina-carrito__etiqueta">Vinyl House / Tu colección</p>
+                <h1>Tu carrito</h1>
+                <p>Revisa los discos que estás por llevarte.</p>
+            </div>
+
+            <div class="pagina-carrito__grid">
+                <section class="pagina-carrito__productos">
+                    <div class="pagina-carrito__productos-header">
+                        <h2>Mis discos</h2>
+                        <span id="carrito-cantidad">0 productos</span>
+                    </div>
+
+                    <div id="carrito-productos"></div>
+                </section>
+
+                <aside class="resumen-carrito">
+                    <h2>Resumen de compra</h2>
+
+                    <div class="resumen-carrito__fila">
+                        <span>Productos</span>
+                        <span id="resumen-cantidad">0</span>
+                    </div>
+
+                    <div class="resumen-carrito__fila resumen-carrito__total">
+                        <span>Subtotal</span>
+                        <strong id="resumen-total">$0</strong>
+                    </div>
+
+                    <button id="finalizar-compra" type="button">
+                        Finalizar compra →
+                    </button>
+
+                    <button id="vaciar-carrito" type="button">
+                        Vaciar carrito
+                    </button>
+
+                    <a href="discos.html" class="resumen-carrito__volver">
+                        ← Seguir comprando
+                    </a>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__contenido contenedor">
+            <div class="footer__logo">
+                <a href="index.html">
+                    <img src="images/logo.webp" alt="logo vinyl house" class="footer__imagen-logo">
+                </a>
+            </div>
+
+            <nav class="footer__navegacion">
+                <ul class="enlaces">
+                    <li class="enlaces__enlace">
+                        <a href="#">Inicio</a>
+                    </li>
+                    <li class="enlaces__enlace">
+                        <a href="discos.html">discos</a>
+                    </li>
+                    <li class="enlaces__enlace">
+                        <a href="populares.html">Populares</a>
+                    </li>
+                    <li class="enlaces__enlace">
+                        <a href="nosotros.html">Nosotros</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <nav class="footer__sociales">
+                <ul class="links">
+                    <li class="links__link">
+                        <a href="https://instagram.com">
+                            <img src="images/instagram.webp" alt="instagram">
+                        </a>
+                    </li>
+                    <li class="links__link">
+                        <a href="https://tiktok.com">
+                            <img src="images/tik-tok.webp" alt="tiktok">
+                        </a>
+                    </li>
+                    <li class="links__link">
+                        <a href="https://spotify.com">
+                            <img src="images/spotify.webp" alt="spotify">
+                        </a>
+                    </li>
+                    <li class="links__link">
+                        <a href="https://youtube.com">
+                            <img src="images/youtube.webp" alt="youtube">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <p class="footer__derechos contenedor">
+            ®2026 <span>Vinyl House</span>. Todos los derechos reservados.
+        </p>
+        <p class="footer__derechos contenedor">
+            Hecho por Jorge Luis Carranza Badillo
+        </p>
+    </footer>
+
+    <script src="src/datos/discos.js"></script>
+    <script src="src/js/app.js"></script>
+    <script src="src/js/buscador.js"></script>
+    <script src="src/js/carrito.js"></script>
+    <script src="src/js/carrito-pagina.js"></script>
+</body>
+</html>
+

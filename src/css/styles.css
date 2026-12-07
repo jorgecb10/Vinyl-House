@@ -1,0 +1,893 @@
+:root {
+    /* Backgrounds */
+    --bg-primary: #101B21;
+    --bg-secondary: #17262E;
+    --bg-card: #20323B;
+    --bg-card2: #050505;
+
+    /* UI */
+    --border: #3A4A52;
+
+    /* Text */
+    --text-primary: #F1EDE3;
+    --text-secondary: #AAB3B6;
+
+    /* Brand */
+    --accent: #E8522A;
+    --accent-hover: #F36A3D;
+
+    --black: #0B0F11;
+
+    /* Fonts */
+    --font-heading: "Oswald", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-handwritten: "Rock Salt", cursive;
+}
+
+/* Configuración inical de elementos */
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+p {
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.contenedor {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   NAVEGACIÓN
+========================= */
+.navegacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: var(--bg-primary);
+    z-index: 1000;
+}
+
+.navegacion__contenido {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+.navegacion__logo {
+    width: 120px;
+    height: auto;
+}
+
+
+/* =========================
+   BOTÓN MENÚ
+========================= */
+.navegacion__menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.icon-menu {
+    width: 25px;
+    height: 25px;
+}
+
+.icon-menu {
+    transition: transform 0.3s ease;
+    transform: rotate(0deg);
+}
+
+.icono-cambiando {
+    transform: rotate(180deg); 
+}
+
+
+/* =========================
+   MENÚ MÓVIL
+========================= */
+.navegacion__opciones {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    height: calc(100vh - 80px);
+    margin: 0;
+    padding: 40px 5%;
+    list-style: none;
+    background-color: var(--bg-primary);
+
+    /* Menú cerrado */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-100%);
+    transition:
+        transform 0.4s ease,
+        opacity 0.3s ease,
+        visibility 0.4s;
+}
+
+
+/* =========================
+   MENÚ ABIERTO
+========================= */
+.navegacion__opciones.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+
+/* =========================
+   ENLACES
+========================= */
+.navegacion__opcion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.navegacion__opcion:hover,
+.navegacion__opcion.active {
+    color: var(--accent);
+}
+
+
+/* =========================
+   ICONOS DEL MENÚ
+========================= */
+.navegacion__opcion-icono {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.navegacion__opcion:hover
+.navegacion__opcion-icono {
+    transform: scale(1.1);
+}
+
+
+/* =========================
+   SEPARADOR
+========================= */
+.navegacion__separador {
+    width: 100%;
+    height: 1px;
+    margin: 5px 0;
+    background-color: var(--border);
+}
+
+/* =========================
+   PERFIL
+========================= */
+.navegacion__perfil {
+    margin-top: -5px;
+}
+
+
+/* =========================
+   ICONOS DERECHA
+========================= */
+.navegacion__usuario {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.navegacion__icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.icono-opcion {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* Ocultamos usuario en móvil */
+.navegacion__user {
+    display: none;
+}
+
+
+/* ==========================================================
+   TABLET
+   768px+
+========================================================== */
+
+@media (min-width: 768px) {
+    .navegacion {
+        height: 90px;
+    }
+
+    /* Logo */
+    .navegacion__logo {
+        width: 145px;
+    }
+
+    /* Hamburguesa */
+    .icon-menu {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Iconos usuario */
+    .icono-opcion {
+        width: 24px;
+        height: 24px;
+    }
+
+    .navegacion__usuario {
+        gap: 25px;
+    }
+
+    /* Mostramos usuario */
+    .navegacion__user {
+        display: flex;
+    }
+
+    /* Menú lateral */
+    .navegacion__opciones {
+        top: 90px;
+        width: 350px;
+        height: calc(100vh - 90px);
+        padding: 50px;
+    }
+
+    /* Iconos del menú */
+    .navegacion__opcion-icono {
+        width: 27px;
+        height: 27px;
+    }
+}
+
+
+/* ==========================================================
+   DESKTOP
+   1024px+
+========================================================== */
+
+@media (min-width: 1024px) {
+    .navegacion {
+        height: 100px;
+    }
+
+    /* Ocultamos hamburguesa */
+    .navegacion__menu {
+        display: none;
+    }
+
+    /* Logo */
+    .navegacion__logo {
+        width: 160px;
+    }
+
+    /* Navegación horizontal */
+    .navegacion__opciones {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: none;
+    }
+
+    /* Enlaces */
+    .navegacion__opcion {
+        display: inline-block;
+        width: auto;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    /* Ocultamos iconos del menú */
+    .navegacion__opcion-icono {
+        display: none;
+    }
+
+    /* Ocultamos separador y perfil */
+    .navegacion__separador,
+    .navegacion__perfil {
+        display: none;
+    }
+
+    /* Línea inferior */
+    .navegacion__opcion::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent);
+        transition: width 0.3s ease;
+    }
+
+    .navegacion__opcion:hover::after,
+    .navegacion__opcion.active::after {
+        width: 100%;
+    }
+
+    /* Iconos usuario */
+    .navegacion__usuario {
+        gap: 30px;
+    }
+
+    .icono-opcion {
+        width: 23px;
+        height: 23px;
+    }
+}
+
+
+
+/*======================
+    FOOTER
+======================*/
+.footer {
+    margin-top: 50px;
+    background-color: var(--black);
+    padding-block: 30px;
+}
+
+.footer__imagen-logo {
+    width: 260px;
+    margin: 0 auto;
+}
+
+.footer__navegacion {
+    margin-top: 40px;
+}
+
+.enlaces{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.enlaces__enlace {
+    text-transform: uppercase;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.footer__sociales {
+    margin-top: 40px;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+
+.links__link img {
+    width: 30px;
+}
+
+.footer__derechos {
+    margin-top: 30px;
+    text-align: center;
+
+    span {
+        color: var(--accent);
+    }
+}
+
+@media (min-width: 768px) {
+    .footer__imagen-logo {
+        margin: 0;
+    }
+
+    .footer__contenido {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer__sociales {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        margin: 0;
+    }
+
+    .links {
+        align-items: center;
+        justify-content: end;
+        gap: 30px;
+        height: 100%;
+    }
+
+    .links__link img {
+        transition: filter .1s ease;
+    }
+
+    .links__link:hover  img{
+        filter: brightness(0) saturate(100%) invert(43%) sepia(97%) saturate(2851%) hue-rotate(346deg) brightness(94%) contrast(92%);
+    }
+
+    .footer__navegacion {
+        grid-column: 1 / 3;
+    }
+
+    .enlaces {
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .enlaces__enlace {
+        transition: color 0.3s ease;
+        position: relative;
+    }
+
+    .enlaces__enlace:hover,
+    .enlaces__enlace.active {
+        color: var(--accent);
+    }
+
+    .enlaces__enlace::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent);
+        transition: width 0.3s ease;
+    }
+
+    .enlaces__enlace:hover::after,
+    .enlaces__enlace.active::after {
+        width: 100%;
+    }
+
+    .links__link img {
+        width: 25px;
+    }
+}
+
+/* =========================================
+   BUSCADOR - MOBILE FIRST
+========================================= */
+
+.buscador {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    padding: 1.2rem 1rem;
+
+    background-color: var(--bg-primary);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-10px);
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease,
+        visibility .3s ease;
+
+    z-index: -5;
+}
+
+
+/* Se agrega desde buscador.js al tocar la lupa */
+
+.buscador.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.buscador__contenido {
+    position: relative;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.buscador__formulario {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    background-color: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.buscador__formulario:focus-within {
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 1px var(--accent);
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.buscador__input {
+    width: 100%;
+
+    padding: .9rem 1rem;
+
+    color: var(--text-primary);
+
+    background-color: transparent;
+
+    border: none;
+    outline: none;
+
+    font-family: var(--font-body);
+    font-size: .9rem;
+}
+
+
+.buscador__input::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* Quitar la X automática de algunos navegadores */
+
+.buscador__input::-webkit-search-cancel-button {
+    display: none;
+}
+
+
+/* =========================================
+   BOTÓN CERRAR
+========================================= */
+
+.buscador__cerrar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    margin-right: .2rem;
+
+    color: var(--text-secondary);
+
+    background-color: transparent;
+
+    border: none;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+
+.buscador__cerrar:hover {
+    color: var(--accent);
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   AUTOCOMPLETADO
+========================================= */
+
+.buscador__sugerencias {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+
+    width: 100%;
+    max-height: 280px;
+
+    overflow-y: auto;
+
+    background-color: var(--bg-secondary);
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .35);
+
+    z-index: 200;
+}
+
+
+/* Ocultar cuando no tenga resultados */
+
+.buscador__sugerencias:empty {
+    display: none;
+}
+
+
+/* =========================================
+   RESULTADO AUTOCOMPLETADO
+========================================= */
+
+.buscador__sugerencia {
+    display: block;
+
+    width: 100%;
+
+    padding: .85rem 1rem;
+
+    color: var(--text-secondary);
+
+    background-color: transparent;
+
+    border: none;
+    border-bottom: 1px solid var(--border);
+
+    font-family: var(--font-body);
+    font-size: .85rem;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+
+.buscador__sugerencia:last-child {
+    border-bottom: none;
+}
+
+
+.buscador__sugerencia:hover,
+.buscador__sugerencia.active {
+    color: var(--text-primary);
+
+    background-color: var(--bg-card);
+}
+
+
+.buscador__sugerencia.active {
+    border-left: 3px solid var(--accent);
+}
+
+
+/* =========================================
+   MENSAJE
+========================================= */
+
+.buscador__mensaje {
+    margin: .5rem 0 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-body);
+    font-size: .75rem;
+}
+
+
+.buscador__mensaje:empty {
+    display: none;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 680px) {
+
+    /* Contenedor transparente */
+    .buscador {
+        position: absolute;
+        top: calc(100% + 15px);
+        left: 0;
+
+        width: 100%;
+
+        padding: 0 20px;
+
+        background-color: transparent;
+
+        border: none;
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+
+        z-index: -5;
+    }
+
+
+    /* La barra flotante */
+    .buscador__contenido {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+
+    .buscador__formulario {
+        background-color: var(--bg-secondary);
+
+        border: 1px solid var(--border);
+        border-radius: 50px;
+
+        box-shadow:
+            0 8px 25px rgba(0, 0, 0, .35);
+    }
+
+
+    .buscador__input {
+        padding: .8rem 1.3rem;
+
+        font-size: .9rem;
+    }
+
+
+    /* Ya siempre está visible */
+    .buscador__cerrar {
+        display: none;
+    }
+
+
+    /* Ocultamos la lupa */
+    .navegacion__buscar {
+        display: none;
+    }
+
+
+    /* Autocompletado debajo de la barra */
+    .buscador__sugerencias {
+        top: calc(100% + 8px);
+
+        border: 1px solid var(--border);
+        border-radius: 10px;
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, .4);
+    }
+
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 1024px) {
+
+    .buscador {
+        padding: .6rem 1rem;
+    }
+
+
+    .buscador__contenido {
+        max-width: 750px;
+    }
+
+
+    .buscador__input {
+        font-size: .95rem;
+    }
+
+}

@@ -1,0 +1,994 @@
+.populares {
+    background-color: var(--bg-primary);
+}
+
+.populares-header {
+    position: relative;
+    min-height: 650px;
+    margin-top: 80px;
+    display: flex;
+    align-items: flex-end;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(11, 15, 17, 0.05) 0%,
+            rgba(11, 15, 17, 0.35) 40%,
+            rgba(11, 15, 17, 0.98) 100%
+        ),
+        url("../../images/explorando.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.populares-header__contenido {
+    position: relative;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+}
+
+.populares-header__informacion {
+    max-width: 500px;
+}
+
+.populares-header__etiqueta {
+    margin: 0 0 0.8rem;
+
+    color: var(--accent);
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+}
+
+.populares-header__heading {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 18vw, 6rem);
+    font-weight: 700;
+
+    line-height: 0.9;
+
+    text-transform: uppercase;
+}
+
+.populares-header__linea,
+.seccion-header__linea {
+    width: 75px;
+    height: 5px;
+
+    margin: 1rem 0 1.5rem;
+
+    background-color: var(--accent);
+
+    transform: rotate(-3deg);
+}
+
+.populares-header__frase {
+    max-width: 300px;
+
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+
+    line-height: 1.7;
+
+    letter-spacing: 0.25rem;
+    text-transform: uppercase;
+}
+
+.populares-header__descripcion {
+    max-width: 360px;
+
+    margin: 1.5rem 0 0;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+
+    line-height: 1.7;
+}
+
+.populares-header__flecha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    margin-top: 2rem;
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.populares-header__flecha:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+
+    transform: translateY(4px);
+}
+
+
+/* ==========================================================
+   HEADER DE SECCIONES
+========================================================== */
+
+.seccion-header {
+    margin-bottom: 2rem;
+}
+
+.seccion-header__numero {
+    margin: 0 0 0.8rem;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+}
+
+.seccion-header__heading {
+    max-width: 500px;
+
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 600;
+
+    line-height: 1.05;
+
+    text-transform: uppercase;
+}
+
+.seccion-header__linea {
+    margin: 0.8rem 0 1rem;
+}
+
+.seccion-header__descripcion {
+    max-width: 430px;
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   TOP VINYL
+========================================================== */
+
+.top-vinyl {
+    padding: 4.5rem 0;
+
+    background-color: var(--bg-primary);
+}
+
+.ranking {
+    display: flex;
+    flex-direction: column;
+}
+
+.ranking__disco {
+    display: grid;
+
+    grid-template-columns:
+        35px
+        85px
+        minmax(0, 1fr)
+        38px;
+
+    align-items: center;
+
+    gap: 0.8rem;
+
+    padding: 1.2rem 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.ranking__disco:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.ranking__numero {
+    margin: 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.ranking__imagen {
+    width: 85px;
+    height: 85px;
+
+    object-fit: contain;
+}
+
+.ranking__informacion {
+    min-width: 0;
+}
+
+.ranking__album {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 1rem;
+
+    line-height: 1.2;
+}
+
+.ranking__artista {
+    margin: 0.25rem 0 0;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+}
+
+.ranking__precio {
+    margin: 0.6rem 0 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   BOTÓN CARRITO
+========================================================== */
+
+.ranking__carrito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ranking__carrito:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(90deg);
+}
+
+/* ==========================================================
+   BOTÓN OUTLINE
+========================================================== */
+
+.boton-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.8rem;
+
+    width: 100%;
+
+    margin-top: 2rem;
+
+    padding: 1rem;
+
+    color: var(--accent);
+
+    border: 1px solid var(--accent);
+    border-radius: 0.3rem;
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    letter-spacing: 0.12rem;
+
+    text-transform: uppercase;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.boton-outline:hover {
+    color: var(--text-primary);
+
+    background-color: var(--accent);
+}
+
+
+/* ==========================================================
+   MÁS BUSCADOS
+========================================================== */
+
+.buscados {
+    padding: 4.5rem 0;
+
+    background-color: var(--bg-secondary);
+}
+
+.buscados__grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 2rem 1rem;
+}
+
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.popular-card {
+    min-width: 0;
+}
+
+.popular-card__imagen-contenedor {
+    position: relative;
+
+    height: 160px;
+
+    overflow: hidden;
+
+    margin-bottom: 1rem;
+}
+
+.popular-card__imagen {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition: transform 0.35s ease;
+}
+
+.popular-card:hover .popular-card__imagen {
+    transform: scale(1.05);
+}
+
+.popular-card__titulo {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 1rem;
+
+    line-height: 1.2;
+}
+
+.popular-card__artista {
+    margin: 0.3rem 0 0;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+}
+
+.popular-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.5rem;
+
+    margin-top: 0.8rem;
+}
+
+.popular-card__precio {
+    margin: 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.popular-card__carrito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.popular-card__carrito:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(90deg);
+}
+
+/* ==========================================================
+   ARTISTAS
+========================================================== */
+
+.artistas-populares {
+    padding: 4.5rem 0;
+
+    background-color: var(--bg-primary);
+}
+
+.artistas-populares__grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 2rem 1rem;
+}
+
+.artista-popular {
+    text-align: center;
+}
+
+.artista-popular__imagen {
+    width: 120px;
+    height: 120px;
+
+    margin: 0 auto 0.8rem;
+
+    overflow: hidden;
+
+    border: 2px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.artista-popular:hover
+.artista-popular__imagen {
+    border-color: var(--accent);
+
+    transform: scale(1.05);
+}
+
+.artista-popular__imagen img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.artista-popular h3 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   IMPERDIBLE
+========================================================== */
+
+.imperdible {
+    padding: 4.5rem 0;
+
+    background-color: var(--bg-secondary);
+}
+
+.imperdible__card {
+    padding: 1.2rem;
+
+    background-color: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+}
+
+.imperdible__visual {
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 1.5rem;
+
+    overflow: hidden;
+}
+
+.imperdible__imagen {
+    width: 80%;
+    max-width: 280px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.imperdible__artista {
+    margin: 0 0 0.4rem;
+
+    color: var(--accent);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    letter-spacing: 0.1rem;
+
+    text-transform: uppercase;
+}
+
+.imperdible__album {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 2.7rem;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+}
+
+.imperdible__descripcion {
+    margin: 1rem 0 0;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+}
+
+
+/* Etiquetas */
+
+.imperdible__etiquetas {
+    display: flex;
+
+    gap: 0.5rem;
+
+    margin-top: 1rem;
+}
+
+.imperdible__etiquetas span {
+    padding: 0.3rem 0.65rem;
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 100px;
+
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+}
+
+
+/* Footer de card */
+
+.imperdible__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+}
+
+.imperdible__precio {
+    margin: 0;
+
+    color: var(--accent);
+
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.imperdible__boton {
+    display: flex;
+    align-items: center;
+
+    gap: 0.6rem;
+
+    padding: 0.8rem 1rem;
+
+    color: var(--text-primary);
+
+    background-color: var(--accent);
+
+    border-radius: 0.3rem;
+
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    transition: background-color 0.2s ease;
+}
+
+.imperdible__boton:hover {
+    background-color: var(--accent-hover);
+}
+
+
+/* ==========================================================
+   BANNER
+========================================================== */
+
+.populares-banner {
+    position: relative;
+
+    min-height: 500px;
+
+    display: flex;
+    align-items: flex-end;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(11, 15, 17, 0.05),
+            rgba(11, 15, 17, 0.85)
+        ),
+        url("../../images/populares-banner-mobile.webp");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.populares-banner__contenido {
+    width: 100%;
+
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.populares-banner__pequeno {
+    margin: 0 0 0.5rem;
+
+    color: var(--accent);
+
+    font-family: var(--font-handwritten);
+    font-size: 0.8rem;
+}
+
+.populares-banner__heading {
+    max-width: 400px;
+
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 15vw, 5rem);
+
+    line-height: 0.95;
+
+    text-transform: uppercase;
+}
+
+.populares-banner__boton {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.8rem;
+
+    margin-top: 2rem;
+
+    padding: 0.9rem 1.3rem;
+
+    color: var(--accent);
+
+    border: 1px solid var(--accent);
+    border-radius: 0.3rem;
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    letter-spacing: 0.1rem;
+
+    text-transform: uppercase;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.populares-banner__boton:hover {
+    color: var(--text-primary);
+
+    background-color: var(--accent);
+}
+
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (min-width: 680px) {
+
+    .populares-header {
+        min-height: 700px;
+
+        background-image:
+            linear-gradient(
+                to right,
+                rgba(11, 15, 17, 0.88) 0%,
+                rgba(11, 15, 17, 0.3) 65%
+            ),
+            url("../../images/explorando-desktop.png");
+    }
+
+    .populares-header__heading {
+        font-size: 6rem;
+    }
+
+    .seccion-header__heading {
+        font-size: 2.8rem;
+    }
+
+
+    /* TOP */
+
+    .ranking__disco {
+        grid-template-columns:
+            50px
+            120px
+            minmax(0, 1fr)
+            45px;
+
+        gap: 1.5rem;
+    }
+
+    .ranking__imagen {
+        width: 120px;
+        height: 120px;
+    }
+
+    .ranking__numero {
+        font-size: 2.3rem;
+    }
+
+    .ranking__album {
+        font-size: 1.3rem;
+    }
+
+
+    /* BUSCADOS */
+
+    .buscados__grid {
+        gap: 3rem 2rem;
+    }
+
+    .popular-card__imagen-contenedor {
+        height: 280px;
+    }
+
+
+    /* ARTISTAS */
+
+    .artistas-populares__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .artista-popular__imagen {
+        width: 130px;
+        height: 130px;
+    }
+
+
+    /* IMPERDIBLE */
+
+    .imperdible__card {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        align-items: center;
+
+        gap: 3rem;
+
+        padding: 2rem;
+    }
+
+    .imperdible__visual {
+        margin-bottom: 0;
+    }
+
+    .imperdible__imagen {
+        max-width: 320px;
+    }
+
+
+    /* BANNER */
+
+    .populares-banner {
+        background-image:
+            linear-gradient(
+                to right,
+                rgba(11, 15, 17, 0.85),
+                rgba(11, 15, 17, 0.1)
+            ),
+            url("../../images/populares-banner-desktop.webp");
+    }
+
+}
+
+
+/* ==========================================================
+   DESKTOP
+========================================================== */
+
+@media (min-width: 1024px) {
+
+    .populares-header {
+        min-height: 680px;
+
+        margin-top: 100px;
+    }
+
+    .populares-header__heading {
+        font-size: 7rem;
+    }
+
+    .populares-header__descripcion {
+        font-size: 0.95rem;
+    }
+
+
+    /* SECCIONES */
+
+    .top-vinyl,
+    .buscados,
+    .artistas-populares,
+    .imperdible {
+        padding: 6rem 0;
+    }
+
+
+    /* TOP */
+
+    .top-vinyl__contenido {
+        max-width: 950px;
+    }
+
+    .ranking__disco {
+        grid-template-columns:
+            70px
+            140px
+            minmax(0, 1fr)
+            50px;
+
+        padding: 1.5rem 0;
+    }
+
+    .ranking__imagen {
+        width: 140px;
+        height: 140px;
+    }
+
+
+    /* BUSCADOS */
+
+    .buscados__grid {
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 2rem;
+    }
+
+    .popular-card__imagen-contenedor {
+        height: 230px;
+    }
+
+
+    /* ARTISTAS */
+
+    .artistas-populares__grid {
+        max-width: 850px;
+
+        margin: 0 auto;
+    }
+
+    .artista-popular__imagen {
+        width: 160px;
+        height: 160px;
+    }
+
+
+    /* IMPERDIBLE */
+
+    .imperdible__card {
+        max-width: 950px;
+
+        margin: 0 auto;
+
+        padding: 3rem;
+    }
+
+    .imperdible__visual {
+        min-height: 380px;
+    }
+
+    .imperdible__imagen {
+        max-width: 350px;
+    }
+
+    .imperdible__album {
+        font-size: 4rem;
+    }
+
+
+    /* BANNER */
+
+    .populares-banner {
+        min-height: 600px;
+    }
+
+    .populares-banner__heading {
+        font-size: 5.5rem;
+    }
+
+}
+.footer {
+    margin-top: 0;
+}
